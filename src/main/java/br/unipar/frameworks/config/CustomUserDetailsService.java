@@ -24,7 +24,7 @@ public class CustomUserDetailsService implements UserDetailsService{
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado: " + email));
 
-        // o ROLE_ é exigido pelo spring security para funcionar com hasRole()
+
         String roleComPrefixo = "ROLE_" + user.getRole(); // ex: ROLE_ADMIN, ROLE_USER
 
         return new org.springframework.security.core.userdetails.User(
