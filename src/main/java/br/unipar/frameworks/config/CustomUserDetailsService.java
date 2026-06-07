@@ -25,7 +25,7 @@ public class CustomUserDetailsService implements UserDetailsService{
                 .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado: " + email));
 
 
-        String roleComPrefixo = "ROLE_" + user.getRole(); // ex: ROLE_ADMIN, ROLE_USER
+        String roleComPrefixo = "ROLE_" + user.getRole();
 
         return new org.springframework.security.core.userdetails.User(
                 user.getEmail(),
